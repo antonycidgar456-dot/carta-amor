@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Amor ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff9aa2,#ffd1dc,#ffe5ec);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Georgia', serif;
+}
+
+.container{
+    position:relative;
+    text-align:center;
+}
+
+.envelope{
+    position:relative;
+    width:320px;
+    height:220px;
+    cursor:pointer;
+    transition:0.8s;
+}
+
+.base{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff6f91;
+    border-radius:0 0 12px 12px;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:120px solid #ff477e;
+    transform-origin:top;
+    transition:1s;
+    z-index:3;
+}
+
+.letter{
+    position:absolute;
+    width:280px;
+    height:420px;
+    background:white;
+    left:20px;
+    top:20px;
+    border-radius:15px;
+    padding:20px;
+    overflow:auto;
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+    transform:translateY(120px);
+    transition:1s;
+    z-index:1;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    transform:translateY(-240px);
+}
+
+h1{
+    color:#e91e63;
+    margin-bottom:15px;
+}
+
+p{
+    color:#444;
+    line-height:1.6;
+    margin-bottom:12px;
+}
+
+.counter{
+    color:#d81b60;
+    font-weight:bold;
+    margin:15px 0;
+    font-size:18px;
+}
+
+.instruction{
+    margin-top:20px;
+    color:white;
+    font-weight:bold;
+    text-shadow:1px 1px 3px rgba(0,0,0,.3);
+}
+
+.heart,.rose{
+    position:absolute;
+    pointer-events:none;
+}
+
+.heart{
+    animation:float 8s linear infinite;
+}
+
+.rose{
+    animation:fall 10s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="envelope" id="envelope">
+
+    <div class="flap"></div>
+
+    <div class="base"></div>
+
+    <div class="letter">
+
+        <h1>🌹 Para Mi Amor 🌹</h1>
+
+        <div class="counter" id="counter"></div>
+
+        <p>
+        Mi amor:
+        </p>
+
+        <p>
+        Desde aquel 20 de marzo de 2026, mi vida cambió de una manera que jamás imaginé.
+        Cada día contigo se ha convertido en un recuerdo hermoso y en una razón más para sonreír.
+        </p>
+
+        <p>
+        Eres la mejor del mundo y te amo mucho.
+        Entiendo todo lo que pasa y sientes, por eso te entiendo.
+        Quiero que recuerdes que estaré a tu lado en los momentos buenos y también en los difíciles.
+        </p>
+
+        <p>
+        Desde que te conocí pusiste azúcar a mi amarga vida.
+        Gracias por cada sonrisa, cada abrazo y cada momento que compartimos.
+        </p>
+
+        <p>
+        No sé qué nos deparará el futuro, pero sí sé que hoy te amo con todo mi corazón.
+        </p>
+
+        <p>
+        ❤️ Te amaré siempre ❤️
+        </p>
+
+        <p>
+        Tu novio Tony
+        </p>
+
+        <p>
+        🌹 Tu caballero de mesa redonda, Antony 🌹
+        </p>
+
+    </div>
+
+</div>
+
+<div class="instruction">
+❤️ Haz clic en el sobre ❤️
+</div>
+
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+
+envelope.addEventListener("click", () => {
+    envelope.classList.toggle("open");
+});
+
+const startDate = new Date("2026-03-20");
+const today = new Date();
+
+const diffTime = today - startDate;
+const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+document.getElementById("counter").innerHTML =
+`💖 Llevamos juntos ${days} días desde el 20 de marzo de 2026 💖`;
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+function createRose(){
+    const rose = document.createElement("div");
+    rose.className="rose";
+    rose.innerHTML="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    rose.style.fontSize=(15+Math.random()*25)+"px";
+    rose.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(rose);
+
+    setTimeout(()=>{
+        rose.remove();
+    },12000);
+}
+
+setInterval(createHeart,500);
+setInterval(createRose,1200);
+</script>
+
+</body>
+</html>
